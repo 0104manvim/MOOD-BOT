@@ -37,19 +37,19 @@ MODES = {
 
 
 
+
 @st.cache_resource
 def get_llm():
     api_key = st.secrets.get("NVIDIA_API_KEY")
 
-    if api_key:
-        return ChatNVIDIA(
-            model="nvidia/nemotron-3.5-super-vl-120b-a12b",
-            nvidia_api_key=api_key
-        )
+    if not api_key:
+        raise ValueError("NVIDIA_API_KEY is missing in secrets.toml")
 
     return ChatNVIDIA(
-        model="nvidia/nemotron-3.5-super-vl-120b-a12b"
+        model="nvidia/nemotron-3.5-super-vl-120b-a12b",
+        nvidia_api_key=api_key
     )
+
 
 
 
@@ -205,6 +205,12 @@ else:
             else:
                 with st.chat_message("assistant", avatar=m["emoji"]):
                     with st.spinner(f"{m['name']} bot is typing..."):
-                        response = llm.invoke(messages)
+                       try:
+                            response = llm.invoke(messages)
+
+                       except Exception as e:
+                                st.error("NVIDIA API Error")
+                                st.code(str(e))
+                                st.stop()
                     st.write(response.content)
                 messages.append(AIMessage(content=response.content))
