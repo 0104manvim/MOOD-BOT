@@ -1,5 +1,9 @@
 # 🎭 Mood Bot — Generative AI Chatbot
 
+🚀 **Live Demo:** [Try Mood Bot](https://mood-bot-xapksbuzzrasbpmugl3hrh.streamlit.app/)
+
+💻 **Source Code:** [GitHub Repository](https://github.com/0104manvim/MOOD-BOT)
+
 A mood-based AI chatbot built using Streamlit, LangChain and NVIDIA Nemotron.
 
 ## Features
